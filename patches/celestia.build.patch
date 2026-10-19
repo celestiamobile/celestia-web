@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 02c795ad2..86b4ca677 100644
+index 1de4ef347..604187657 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -99,6 +99,8 @@ endif()
+@@ -89,6 +89,8 @@ endif()
  # Use our cmake files
  list(INSERT CMAKE_MODULE_PATH 0 "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
  
@@ -11,17 +11,17 @@ index 02c795ad2..86b4ca677 100644
  # Require Windows 7
  if(WIN32)
    set(WINVER 0x0601)
-@@ -111,8 +113,8 @@ if(USE_ICU)
-     include(winicu)
-     EnableWinICU()
-   else()
--    find_package(ICU REQUIRED COMPONENTS uc i18n)
--    link_libraries(ICU::uc ICU::i18n)
-+    find_package(ICU REQUIRED COMPONENTS uc i18n data)
-+    link_libraries(ICU::uc ICU::i18n ICU::data)
-   endif()
+@@ -99,8 +101,8 @@ if(WIN32 AND USE_WIN_ICU)
+   include(winicu)
+   EnableWinICU()
+ else()
+-  find_package(ICU REQUIRED COMPONENTS uc i18n)
+-  link_libraries(ICU::uc ICU::i18n)
++  find_package(ICU REQUIRED COMPONENTS uc i18n data)
++  link_libraries(ICU::uc ICU::i18n ICU::data)
  endif()
  
+ if(NOT CMAKE_BUILD_TYPE)
 diff --git a/cmake/FindOpenGLES.cmake b/cmake/FindOpenGLES.cmake
 index e909e3529..e326df91b 100644
 --- a/cmake/FindOpenGLES.cmake
