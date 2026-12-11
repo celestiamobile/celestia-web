@@ -40,7 +40,7 @@ index 3752af0f..72b2c12e 100644
      m_appCore->resize(m_width, m_height);
 
 diff --git a/src/celestia/sdl/sdlmain.cpp b/src/celestia/sdl/sdlmain.cpp
-index e735570d..cc0551fc 100644
+index e735570d..30d41330 100644
 --- a/src/celestia/sdl/sdlmain.cpp
 +++ b/src/celestia/sdl/sdlmain.cpp
 @@ -13,6 +13,7 @@
@@ -95,7 +95,7 @@ index e735570d..cc0551fc 100644
 
 -    if (!celestiaCore->initSimulation())
 +    CelestiaCoreProgressWatcher progressWatcher;
-+    if (!celestiaCore->initSimulation("celestia.cfg", {}, &progressWatcher))
++    if (!celestiaCore->initSimulation("celestia.cfg", {}, {}, &progressWatcher))
          return EXIT_FAILURE;
 
      if (!environment->setGLAttributes(celestiaCore->getConfig()->renderDetails.output.presentAaSamples))
