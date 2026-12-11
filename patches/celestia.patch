@@ -40,7 +40,7 @@ index 3752af0f..72b2c12e 100644
      m_appCore->resize(m_width, m_height);
 
 diff --git a/src/celestia/sdl/sdlmain.cpp b/src/celestia/sdl/sdlmain.cpp
-index cf15e661..f4e29d38 100644
+index e735570d..cc0551fc 100644
 --- a/src/celestia/sdl/sdlmain.cpp
 +++ b/src/celestia/sdl/sdlmain.cpp
 @@ -13,6 +13,7 @@
@@ -89,16 +89,16 @@ index cf15e661..f4e29d38 100644
      bind_textdomain_codeset("celestia", "UTF-8");
      textdomain("celestia");
  #endif
-@@ -74,19 +91,13 @@ main(int argc, char **argv)
-     auto alerter = std::make_unique<celestia::sdl::Alerter>();
-     celestiaCore->setAlerter(alerter.get());
+@@ -81,19 +98,13 @@ main(int argc, char **argv)
+     celestiaCore->setCursorHandler(environment.get());
+     celestiaCore->setScriptSystemAccessHandler(celestia::sdl::Alerter::requestScriptSystemAccess);
 
 -    if (!celestiaCore->initSimulation())
 +    CelestiaCoreProgressWatcher progressWatcher;
 +    if (!celestiaCore->initSimulation("celestia.cfg", {}, &progressWatcher))
          return EXIT_FAILURE;
 
-     if (!environment->setGLAttributes(celestiaCore->getConfig()->renderDetails.aaSamples))
+     if (!environment->setGLAttributes(celestiaCore->getConfig()->renderDetails.output.presentAaSamples))
          return EXIT_FAILURE;
 
 -    std::filesystem::path dataDir = getDataDir();
@@ -108,9 +108,9 @@ index cf15e661..f4e29d38 100644
 -    if (ec)
 -        return EXIT_FAILURE;
 -
-     Settings settings = Settings::load(environment->getSettingsPath());
-
      auto window = environment->createAppWindow(settings, std::move(celestiaCore), std::move(alerter));
+     if (!window)
+         return EXIT_FAILURE;
 diff --git a/src/celengine/resourcesystem.cpp b/src/celengine/resourcesystem.cpp
 index 636b70275..70c951f85 100644
 --- a/src/celengine/resourcesystem.cpp
