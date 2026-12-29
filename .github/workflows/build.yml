@@ -9,16 +9,25 @@ on:
       - main
   workflow_dispatch:
     inputs:
+      local_mac:
+        description: 'Use the self-hosted Mac for builds on main'
+        type: boolean
+        default: false
       release_version:
         description: 'Release Version (e.g. v1.0.0)'
         required: false
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.local_mac && 'local-xcode-27' || 'xcode-27' }}
     timeout-minutes: 120
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
 
     steps:
+      - name: Check Xcode
+        run: xcodebuild -version
+
       - name: Checkout celestia-web
         uses: actions/checkout@v4
         with:
@@ -106,12 +115,7 @@ jobs:
           SDK_PATH=$(pwd)
           . ./emsdk_env.sh
           cd ../apple-android-dependencies
-          
-          
-          # Select Xcode
-          sudo xcode-select -s /Applications/Xcode_26.5.app
-          xcodebuild -version
-          
+
           chmod +x prepare_icu.sh
           chmod +x build_emscripten.sh
           ./prepare_icu.sh
@@ -168,7 +172,7 @@ jobs:
 
       - name: Create Release
         if: ${{ inputs.release_version != '' }}
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.release_version }}
           files: ${{ runner.temp }}/web.zip
